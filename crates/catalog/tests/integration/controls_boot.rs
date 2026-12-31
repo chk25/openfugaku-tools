@@ -180,6 +180,16 @@ fn confirmed_combinations_load_from_controls() {
                 .collect::<Vec<_>>(),
             ["rear_command_dial.press", "fn1_button"]
         );
+        let gfx50r_service = &gfx50r.boot[&BootMode::Service];
+        assert_eq!(gfx50r_service.usb, Some(true));
+        assert_eq!(
+            gfx50r_service
+                .hold
+                .iter()
+                .map(|input| (input.id.as_str(), input.stage.as_deref()))
+                .collect::<Vec<_>>(),
+            [("focus_stick.up", None), ("shutter_button", Some("full"))]
+        );
     }
 }
 
